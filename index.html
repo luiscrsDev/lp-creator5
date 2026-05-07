@@ -198,6 +198,24 @@
     padding: 4px 10px; border-radius: 6px;
     font-size: 13px; font-weight: 700;
   }
+  .hero-installments-teaser {
+    display: inline-flex; align-items: center;
+    margin: 8px 0 4px;
+    padding: 8px 12px;
+    background: var(--primary-light);
+    border: 1px dashed var(--primary);
+    border-radius: 8px;
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 500;
+    transition: background .2s, transform .15s;
+    text-decoration: none;
+  }
+  .hero-installments-teaser strong { color: var(--primary); font-weight: 800; }
+  .hero-installments-teaser:hover {
+    background: #fde0e0;
+    transform: translateX(2px);
+  }
   .price-note {
     margin-top: 10px;
     font-size: 11px; color: var(--muted);
@@ -545,6 +563,71 @@
   }
   .pricing-card .big-price small { font-size: 22px; color: var(--accent); font-weight: 700; }
   .pricing-card .installments { font-size: 16px; color: var(--accent); margin-bottom: 8px; }
+
+  /* ---------- INSTALLMENTS BOX ---------- */
+  .installments-box {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin: 16px 0;
+    text-align: left;
+  }
+  .installments-header {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+  .installments-row {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .installments-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    padding: 12px 36px 12px 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    cursor: pointer;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%23dc2626' d='M1 1l5 5 5-5'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    transition: border-color .2s, box-shadow .2s;
+    min-width: 110px;
+  }
+  .installments-select:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(220,38,38,0.18);
+  }
+  .installments-result { flex: 1; min-width: 140px; text-align: right; }
+  .installments-total-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+  }
+  .installments-total-value {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.1;
+    margin-top: 2px;
+  }
+  @media (max-width: 480px) {
+    .installments-row { flex-direction: column; align-items: stretch; gap: 10px; }
+    .installments-result { text-align: left; }
+  }
   .pricing-card .savings-big {
     background: #dcfce7; color: #166534;
     padding: 8px 16px; border-radius: 8px;
@@ -814,7 +897,10 @@
 
         <div class="hero-price-card">
           <div class="launch-tag">🌎 Lançamento mundial · Pré-venda Brasil 2026</div>
-          <div class="price">R$ 10.970<sup style="font-size:18px;color:var(--primary);">*</sup><small> à vista</small></div>
+          <div class="price">R$ 10.970<sup style="font-size:18px;color:var(--primary);">*</sup><small> à vista no Pix</small></div>
+          <a href="#pricing" class="hero-installments-teaser">
+            ou em <strong>18× de R$ 795,86</strong> no cartão →
+          </a>
           <div class="savings">🚀 Garante o seu antes que esgote</div>
           <div class="price-note">*Valor sujeito a variação conforme cotação do dólar no dia da compra.</div>
         </div>
@@ -1032,7 +1118,7 @@
       <div class="process-step">
         <div class="process-num">1</div>
         <h3>Você fecha o pedido</h3>
-        <p>Reserva sua unidade pelo site com pagamento via Pix, cartão (até 12x) ou boleto. Confirmação imediata por e-mail e WhatsApp.</p>
+        <p>Reserva sua unidade pelo site com pagamento via Pix, cartão (até 18x) ou boleto. Confirmação imediata por e-mail e WhatsApp.</p>
       </div>
       <div class="process-step">
         <div class="process-num">2</div>
@@ -1064,9 +1150,39 @@
 
     <div class="pricing-card">
       <div class="pre-price">Flashforge Creator 5 — Edição Brasil</div>
-      <div class="big-price">R$ 10.970<sup style="font-size:24px;color:var(--primary);">*</sup><small> à vista</small></div>
-      <div class="installments">ou <strong>10x de R$ 1.311,49*</strong> no cartão</div>
-      <div class="savings-big">🚀 Lançamento — antes de qualquer revenda nacional</div>
+      <div class="big-price">R$ 10.970<sup style="font-size:24px;color:var(--primary);">*</sup><small> à vista no Pix</small></div>
+
+      <div class="installments-box">
+        <div class="installments-header">ou parcele no cartão:</div>
+        <div class="installments-row">
+          <select id="installments-select" class="installments-select" aria-label="Escolha a quantidade de parcelas">
+            <option value="1"  data-monthly="11313.04" data-total="11313.04">1x de R$ 11.313,04</option>
+            <option value="2"  data-monthly="5932.51"  data-total="11865.02">2x de R$ 5.932,51</option>
+            <option value="3"  data-monthly="3994.98"  data-total="11984.94">3x de R$ 3.994,98</option>
+            <option value="4"  data-monthly="3062.52"  data-total="12250.08">4x de R$ 3.062,52</option>
+            <option value="5"  data-monthly="2489.08"  data-total="12445.40">5x de R$ 2.489,08</option>
+            <option value="6"  data-monthly="2107.42"  data-total="12644.52">6x de R$ 2.107,42</option>
+            <option value="7"  data-monthly="1816.68"  data-total="12716.76">7x de R$ 1.816,68</option>
+            <option value="8"  data-monthly="1610.90"  data-total="12887.20">8x de R$ 1.610,90</option>
+            <option value="9"  data-monthly="1450.88"  data-total="13057.92">9x de R$ 1.450,88</option>
+            <option value="10" data-monthly="1311.49"  data-total="13114.90">10x de R$ 1.311,49</option>
+            <option value="11" data-monthly="1210.43"  data-total="13314.73">11x de R$ 1.210,43</option>
+            <option value="12" data-monthly="1111.46"  data-total="13337.52">12x de R$ 1.111,46</option>
+            <option value="13" data-monthly="1053.81"  data-total="13699.53">13x de R$ 1.053,81</option>
+            <option value="14" data-monthly="987.47"   data-total="13824.58">14x de R$ 987,47</option>
+            <option value="15" data-monthly="929.98"   data-total="13949.70">15x de R$ 929,98</option>
+            <option value="16" data-monthly="879.69"   data-total="14075.04">16x de R$ 879,69</option>
+            <option value="17" data-monthly="835.31"   data-total="14200.27">17x de R$ 835,31</option>
+            <option value="18" data-monthly="795.86"   data-total="14325.48" selected>18x de R$ 795,86</option>
+          </select>
+          <div class="installments-result">
+            <div class="installments-total-label">Total no cartão</div>
+            <div class="installments-total-value">R$ <span id="inst-total">14.325,48</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="savings-big">🚀 Lançamento — primeiras unidades no Brasil</div>
       <div class="price-note-big">*Valor sujeito a variação conforme cotação do dólar no dia da compra.</div>
 
       <a href="#" class="btn-primary" onclick="checkout('pre-venda'); return false;">
@@ -1074,7 +1190,7 @@
       </a>
 
       <div class="pay-methods">
-        <strong>Formas de pagamento:</strong> Pix · Cartão até 12x · Boleto · Transferência<br>
+        <strong>Formas de pagamento:</strong> Pix · Cartão até 18x · Boleto · Transferência<br>
         <strong>Tudo incluso:</strong> produto + frete internacional + impostos + entrega no Brasil
       </div>
     </div>
@@ -1278,7 +1394,7 @@
           Continuar pelo WhatsApp →
         </button>
         <p class="modal-foot-note">
-          Ao continuar, abrimos uma conversa no WhatsApp com seus dados pré-preenchidos pra fechar o pagamento (Pix, cartão até 10x ou boleto). *Valor sujeito a variação conforme cotação do dólar do dia da compra.
+          Ao continuar, abrimos uma conversa no WhatsApp com seus dados pré-preenchidos pra fechar o pagamento (Pix, cartão até 18x ou boleto). *Valor sujeito a variação conforme cotação do dólar do dia da compra.
         </p>
       </form>
     </div>
@@ -1425,6 +1541,31 @@ Aguardo confirmação do valor final (cotação do dólar do dia) e instruções
   document.querySelector('.whatsapp-float')?.addEventListener('click', () => {
     track('whatsapp_click', { source: 'float_button' });
   });
+
+  // ---------- INSTALLMENTS SELECTOR ----------
+  (function () {
+    const select = document.getElementById('installments-select');
+    const totalEl = document.getElementById('inst-total');
+    if (!select || !totalEl) return;
+
+    function fmtBRL(v) {
+      return Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function update() {
+      const opt = select.options[select.selectedIndex];
+      const total = parseFloat(opt.dataset.total);
+      totalEl.textContent = fmtBRL(total);
+    }
+    select.addEventListener('change', () => {
+      update();
+      track('select_installments', {
+        plan: select.value + 'x',
+        monthly: parseFloat(select.options[select.selectedIndex].dataset.monthly),
+        currency: 'BRL'
+      });
+    });
+    update();
+  })();
 
   // ---------- HERO CAROUSEL ----------
   (function () {
