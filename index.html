@@ -564,6 +564,45 @@
   .pricing-card .big-price small { font-size: 22px; color: var(--accent); font-weight: 700; }
   .pricing-card .installments { font-size: 16px; color: var(--accent); margin-bottom: 8px; }
 
+  /* ---------- CROSS-LINK SECTION ---------- */
+  .cross-link-section { padding: 36px 0 24px; background: var(--bg-soft); }
+  .cross-link-card {
+    display: flex; align-items: center; gap: 18px;
+    padding: 18px 22px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    max-width: 720px; margin: 0 auto;
+    text-decoration: none;
+    transition: all .2s ease;
+    box-shadow: var(--shadow-sm);
+  }
+  .cross-link-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(220,38,38,0.12);
+  }
+  .cross-link-icon { font-size: 28px; flex-shrink: 0; }
+  .cross-link-content { flex: 1; min-width: 0; }
+  .cross-link-eyebrow {
+    font-size: 11px; font-weight: 800; color: var(--primary);
+    text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px;
+  }
+  .cross-link-title {
+    font-size: 16px; font-weight: 800; color: var(--accent);
+    line-height: 1.2; margin-bottom: 4px;
+  }
+  .cross-link-sub { font-size: 13px; color: var(--muted); }
+  .cross-link-arrow {
+    font-size: 22px; color: var(--primary); font-weight: 700; flex-shrink: 0;
+  }
+  @media (max-width: 600px) {
+    .cross-link-card { gap: 12px; padding: 14px 16px; }
+    .cross-link-icon { font-size: 22px; }
+    .cross-link-title { font-size: 14px; }
+    .cross-link-sub { font-size: 12px; }
+  }
+
   /* ---------- INSTALLMENTS BOX ---------- */
   .installments-box {
     background: var(--bg-soft);
@@ -1143,13 +1182,13 @@
 <section id="pricing">
   <div class="container">
     <div class="section-header">
-      <span class="section-eyebrow">Lançamento Brasil</span>
-      <h2 class="section-title">Seja dos primeiros a ter no Brasil</h2>
-      <p style="color: rgba(255,255,255,0.9);">Apenas 30 unidades disponíveis nesta primeira importação. Pagamento à vista no Pix ou parcelado no cartão.</p>
+      <span class="section-eyebrow">Importação direta</span>
+      <h2 class="section-title">A Creator 5 na sua mesa, sem dor de cabeça</h2>
+      <p style="color: rgba(255,255,255,0.9);">Estoque limitado por importação. Pagamento à vista no Pix ou parcelado no cartão até 18×.</p>
     </div>
 
     <div class="pricing-card">
-      <div class="pre-price">Flashforge Creator 5 — Edição Brasil</div>
+      <div class="pre-price">Flashforge Creator 5</div>
       <div class="big-price">R$ 10.970<sup style="font-size:24px;color:var(--primary);">*</sup><small> à vista no Pix</small></div>
 
       <div class="installments-box">
@@ -1245,6 +1284,21 @@
   </div>
 </section>
 
+<!-- CROSS-LINK: VERSÃO PRO -->
+<section class="cross-link-section">
+  <div class="container">
+    <a href="https://creator5pro.globalbrasilshop.com" class="cross-link-card" target="_blank" rel="noopener">
+      <div class="cross-link-icon">⚙️</div>
+      <div class="cross-link-content">
+        <div class="cross-link-eyebrow">Vai imprimir ABS, PC ou Nylon?</div>
+        <div class="cross-link-title">Conheça a Creator 5 Pro — versão profissional</div>
+        <div class="cross-link-sub">Câmara fechada aquecida 65°C, filtragem HEPA + carvão e estrutura rígida pra produção.</div>
+      </div>
+      <div class="cross-link-arrow">→</div>
+    </a>
+  </div>
+</section>
+
 <!-- FINAL CTA -->
 <section id="final-cta">
   <div class="container">
@@ -1298,7 +1352,7 @@
     </div>
     <div class="footer-bottom">
       © 2026 GlobalBrasilShop · Todos os direitos reservados<br>
-      Flashforge® e Creator 5 são marcas registradas da Flashforge Inc. GlobalBrasilShop é uma importadora independente, não afiliada à Flashforge.
+      Flashforge® e Creator 5 são marcas registradas da Flashforge Inc. GlobalBrasilShop é uma importadora independente.
     </div>
   </div>
 </footer>
@@ -1314,7 +1368,7 @@
       <div class="modal-summary">
         <div>
           <div class="summary-label">Seu pedido</div>
-          <div class="summary-product">Flashforge Creator 5 — Edição Brasil</div>
+          <div class="summary-product">Flashforge Creator 5</div>
         </div>
         <div class="summary-price">R$ 10.970*</div>
       </div>
